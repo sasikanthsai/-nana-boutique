@@ -1,4 +1,4 @@
-# Nana Boutique
+# Sai Balaji Fashions
 
 Customer loyalty and purchase tracking portal.
 
@@ -25,7 +25,7 @@ React + Vite + Supabase Auth + PostgreSQL + private Supabase Storage.
 - Enable Phone auth in Authentication → Providers.
 - Configure an SMS provider (Twilio, Vonage, or another supported provider); SMS may incur charges.
 - Add deployed website URL to Auth URL Configuration.
-- Create admin Auth user with email/password, then insert that user's UUID into `public.admin_users` from Supabase SQL Editor.
+- Create two admin Auth users using internal login identifiers mapped from the usernames `balaji` and `sasi`, then insert their UUIDs into `public.admin_users` from Supabase SQL Editor. The admin-facing form asks only for username and password; Supabase Auth still needs a backend identity identifier.
 - Keep `purchase-bills` private. Never expose service-role keys in browser code.
 
 ## Routes
