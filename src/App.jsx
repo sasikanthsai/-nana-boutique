@@ -7,11 +7,11 @@ const money = value => new Intl.NumberFormat('en-IN', { style: 'currency', curre
 const today = () => new Date().toISOString().slice(0, 10)
 
 function SetupNotice() {
-  return <main className="center-page"><section className="panel setup"><div className="brand-mark">N</div><p className="eyebrow">NANA BOUTIQUE</p><h1>One last setup step</h1><p>Add your Supabase project URL and publishable key to the Vercel environment variables (or local <code>.env</code>) to connect the boutique portal.</p><code>VITE_SUPABASE_URL</code><code>VITE_SUPABASE_PUBLISHABLE_KEY</code></section></main>
+  return <main className="center-page"><section className="panel setup"><div className="brand-mark">S</div><p className="eyebrow">SAI BALAJI FASHIONS</p><h1>One last setup step</h1><p>Add your Supabase project URL and publishable key to the Vercel environment variables (or local <code>.env</code>) to connect the boutique portal.</p><code>VITE_SUPABASE_URL</code><code>VITE_SUPABASE_PUBLISHABLE_KEY</code></section></main>
 }
 
 function Brand({ small = false }) {
-  return <Link to="/" className={small ? 'brand small-brand' : 'brand'}><span className="brand-mark">N</span><span><b>Nana Boutique</b><small>YOUR STYLE, OUR CARE</small></span></Link>
+  return <Link to="/" className={small ? 'brand small-brand' : 'brand'}><span className="brand-mark">S</span><span><b>Sai Balaji Fashions</b><small>YOUR STYLE, OUR CARE</small></span></Link>
 }
 
 function CustomerLogin() {
@@ -51,7 +51,7 @@ function CustomerLogin() {
   return <main className="auth-layout">
     <section className="auth-art"><div className="art-glow"></div><Brand/><div className="art-copy"><p className="eyebrow light">A LITTLE MORE PERSONAL</p><h1>Good style.<br/><em>Great memories.</em></h1><p>Every visit matters. Keep your boutique purchases and rewards together in one place.</p></div><div className="art-bottom">Made with care for our customers.</div></section>
     <section className="auth-form-wrap"><div className="auth-form">
-      <Brand small/><p className="eyebrow">CUSTOMER PORTAL</p><h2>{step === 'details' ? 'Welcome to Nana Boutique' : 'Verify your number'}</h2><p className="muted">{step === 'details' ? 'Enter your details to register or access your account.' : 'We sent a one-time code to ' + phone}</p>
+      <Brand small/><p className="eyebrow">CUSTOMER PORTAL</p><h2>{step === 'details' ? 'Welcome to Sai Balaji Fashions' : 'Verify your number'}</h2><p className="muted">{step === 'details' ? 'Enter your details to register or access your account.' : 'We sent a one-time code to ' + phone}</p>
       {step === 'details' ? <form onSubmit={sendOtp} className="stack">
         <label>Mobile number<div className="phone-input"><span>🇮🇳 +91</span><input value={phone} onChange={e=>setPhone(e.target.value)} inputMode="numeric" placeholder="10-digit mobile number" maxLength={10} required /></div></label>
         <label>Full name<input value={name} onChange={e=>setName(e.target.value)} placeholder="Your name" required /></label>
@@ -65,7 +65,7 @@ function CustomerLogin() {
       </form>}
       {message && <p className={message.includes('sent') ? 'notice success' : 'notice'}>{message}</p>}
       <p className="privacy-note"><ShieldCheck size={15}/> Your purchase details are private and visible only to you and the boutique admin.</p>
-    </div><footer>© {new Date().getFullYear()} Nana Boutique</footer></section>
+    </div><footer>© {new Date().getFullYear()} Sai Balaji Fashions</footer></section>
   </main>
 }
 
@@ -148,7 +148,7 @@ function CustomerDashboard() {
           {purchases.length === 0 ? <div className="empty"><ShoppingBag size={28}/><b>No purchases yet</b><span>Your submitted purchases will appear here.</span></div> : <div className="purchase-list">{purchases.map(p=><PurchaseRow key={p.id} item={p} />)}</div>}
         </section>
       </div>
-      <p className="footer-note">Need help? Please contact the Nana Boutique team in-store.</p>
+      <p className="footer-note">Need help? Please contact the Sai Balaji Fashions team in-store.</p>
     </main>
   </div>
 }
@@ -168,13 +168,13 @@ function AdminLogin() {
     e.preventDefault();setBusy(true);setMessage('')
     const user=username.trim().toLowerCase()
     if(!['balaji','sasi'].includes(user)){setBusy(false);return setMessage('Unknown admin username.')}
-    const {data,error}=await supabase.auth.signInWithPassword({email:user+'@nana-boutique.local',password})
+    const {data,error}=await supabase.auth.signInWithPassword({email:user+'@admin.sai-balaji-fashions.local',password})
     if(error){setBusy(false);return setMessage('Login failed. Check your username and password.')}
     const {data:admin,error:checkError}=await supabase.from('admin_users').select('user_id').eq('user_id',data.user.id).maybeSingle()
     if(checkError || !admin){await supabase.auth.signOut();setBusy(false);return setMessage('This account is not authorised as a boutique admin yet.')}
     setBusy(false);navigate('/admin/dashboard')
   }
-  return <main className="center-page admin-bg"><section className="panel admin-login"><Link to="/" className="back-link"><ArrowLeft size={16}/> Customer portal</Link><div className="brand-mark admin-mark">N</div><p className="eyebrow">NANA BOUTIQUE · STAFF ONLY</p><h1>Admin sign in</h1><p className="muted">Sign in with your authorised administrator username.</p><form className="stack" onSubmit={login}><label>Username<input value={username} onChange={e=>setUsername(e.target.value)} autoCapitalize="none" autoComplete="username" required placeholder="e.g. balaji"/></label><label>Password<input type="password" value={password} onChange={e=>setPassword(e.target.value)} autoComplete="current-password" required placeholder="Your password"/></label><button className="btn primary" disabled={busy}>{busy?'Signing in…':'Sign in securely'} <ShieldCheck size={17}/></button></form>{message&&<p className="notice">{message}</p>}<p className="privacy-note"><ShieldCheck size={15}/> Admin role is checked against the protected database.</p></section></main>
+  return <main className="center-page admin-bg"><section className="panel admin-login"><Link to="/" className="back-link"><ArrowLeft size={16}/> Customer portal</Link><div className="brand-mark admin-mark">S</div><p className="eyebrow">SAI BALAJI FASHIONS · STAFF ONLY</p><h1>Admin sign in</h1><p className="muted">Sign in with your authorised administrator username.</p><form className="stack" onSubmit={login}><label>Username<input value={username} onChange={e=>setUsername(e.target.value)} autoCapitalize="none" autoComplete="username" required placeholder="e.g. balaji"/></label><label>Password<input type="password" value={password} onChange={e=>setPassword(e.target.value)} autoComplete="current-password" required placeholder="Your password"/></label><button className="btn primary" disabled={busy}>{busy?'Signing in…':'Sign in securely'} <ShieldCheck size={17}/></button></form>{message&&<p className="notice">{message}</p>}<p className="privacy-note"><ShieldCheck size={15}/> Admin role is checked against the protected database.</p></section></main>
 }
 
 function AdminDashboard() {
