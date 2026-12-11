@@ -159,20 +159,22 @@ function PurchaseRow({item}) {
 }
 
 function AdminLogin() {
-  const [email,setEmail]=useState('')
+  const [username,setUsername]=useState('')
   const [password,setPassword]=useState('')
   const [busy,setBusy]=useState(false)
   const [message,setMessage]=useState('')
   const navigate=useNavigate()
   const login=async e=>{
     e.preventDefault();setBusy(true);setMessage('')
-    const {data,error}=await supabase.auth.signInWithPassword({email,password})
-    if(error){setBusy(false);return setMessage(error.message)}
+    const user=username.trim().toLowerCase()
+    if(!['balaji','sasi'].includes(user)){setBusy(false);return setMessage('Unknown admin username.')}
+    const {data,error}=await supabase.auth.signInWithPassword({email:user+'@nana-boutique.local',password})
+    if(error){setBusy(false);return setMessage('Login failed. Check your username and password.')}
     const {data:admin,error:checkError}=await supabase.from('admin_users').select('user_id').eq('user_id',data.user.id).maybeSingle()
-    if(checkError || !admin){await supabase.auth.signOut();setBusy(false);return setMessage('This account is not authorised as a boutique admin.')}
+    if(checkError || !admin){await supabase.auth.signOut();setBusy(false);return setMessage('This account is not authorised as a boutique admin yet.')}
     setBusy(false);navigate('/admin/dashboard')
   }
-  return <main className="center-page admin-bg"><section className="panel admin-login"><Link to="/" className="back-link"><ArrowLeft size={16}/> Customer portal</Link><div className="brand-mark admin-mark">N</div><p className="eyebrow">NANA BOUTIQUE · STAFF ONLY</p><h1>Admin sign in</h1><p className="muted">Sign in with your authorised administrator account.</p><form className="stack" onSubmit={login}><label>Admin email<input type="email" value={email} onChange={e=>setEmail(e.target.value)} required placeholder="admin@example.com"/></label><label>Password<input type="password" value={password} onChange={e=>setPassword(e.target.value)} required placeholder="Your password"/></label><button className="btn primary" disabled={busy}>{busy?'Signing in…':'Sign in securely'} <ShieldCheck size={17}/></button></form>{message&&<p className="notice">{message}</p>}<p className="privacy-note"><ShieldCheck size={15}/> Admin access is checked against the protected database role.</p></section></main>
+  return <main className="center-page admin-bg"><section className="panel admin-login"><Link to="/" className="back-link"><ArrowLeft size={16}/> Customer portal</Link><div className="brand-mark admin-mark">N</div><p className="eyebrow">NANA BOUTIQUE · STAFF ONLY</p><h1>Admin sign in</h1><p className="muted">Sign in with your authorised administrator username.</p><form className="stack" onSubmit={login}><label>Username<input value={username} onChange={e=>setUsername(e.target.value)} autoCapitalize="none" autoComplete="username" required placeholder="e.g. balaji"/></label><label>Password<input type="password" value={password} onChange={e=>setPassword(e.target.value)} autoComplete="current-password" required placeholder="Your password"/></label><button className="btn primary" disabled={busy}>{busy?'Signing in…':'Sign in securely'} <ShieldCheck size={17}/></button></form>{message&&<p className="notice">{message}</p>}<p className="privacy-note"><ShieldCheck size={15}/> Admin role is checked against the protected database.</p></section></main>
 }
 
 function AdminDashboard() {
