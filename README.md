@@ -1,18 +1,40 @@
 # Nana Boutique
 
-Customer loyalty and purchase tracking portal for Nana Boutique.
+Customer loyalty and purchase tracking portal.
 
-## Planned features
+## Features
+- Customer mobile OTP login and profile registration.
+- Submit purchase amount, date, optional bill photo and note.
+- Requests stay pending until an authorised admin reviews them.
+- Customers see only their own records and approved purchase history.
+- Separate admin login at `/admin`; no admin link on customer portal.
+- Admin approval/rejection and private bill viewing.
+- Supabase Row Level Security and purchase audit logging.
 
-- Customer registration and sign-in
-- Customer dashboard and purchase submissions
-- Private bill image uploads
-- Separate admin sign-in at `/admin`
-- Admin approval and rejection of purchase requests
-- Approved purchase history for each customer
+## Stack
+React + Vite + Supabase Auth + PostgreSQL + private Supabase Storage.
 
-## Backend
+## Local setup
+1. Install Node.js 20.19+ or 22.12+.
+2. Run `npm install`.
+3. Copy `.env.example` to `.env`.
+4. Set `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY`.
+5. Run `npm run dev`.
 
-Supabase Auth, PostgreSQL Row Level Security, and private Storage.
+## Supabase configuration required
+- Enable Phone auth in Authentication → Providers.
+- Configure an SMS provider (Twilio, Vonage, or another supported provider); SMS may incur charges.
+- Add deployed website URL to Auth URL Configuration.
+- Create admin Auth user with email/password, then insert that user's UUID into `public.admin_users` from Supabase SQL Editor.
+- Keep `purchase-bills` private. Never expose service-role keys in browser code.
 
-> Application source files are being added next.
+## Routes
+- `/` customer login and registration
+- `/customer` customer dashboard
+- `/admin` admin login
+- `/admin/dashboard` protected admin dashboard
+
+Admin route is not linked from the customer page. Actual authorization is enforced by Supabase roles and RLS, not by hiding the URL.
+
+## Deploy
+Deploy the Vite app to Vercel. Add the two Vite environment variables in project settings, deploy, then make the shop QR code point to the deployed site root.
